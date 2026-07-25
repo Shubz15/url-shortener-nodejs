@@ -1,13 +1,11 @@
 {
+  "$schema": "https://json.schemastore.org/package.json",
   "name": "url_short",
   "version": "1.0.0",
-  "main": "index.js",
-  
+  "main": "app.js",
   "scripts": {
     "start": "node app.js",
     "test": "echo \"No tests specified\" && exit 0"
-  
-
   },
   "author": "Shubham Shinde",
   "license": "ISC",
