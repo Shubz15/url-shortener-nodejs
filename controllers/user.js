@@ -1,3 +1,4 @@
+const jwt=require("jsonwebtoken");
 const { v4: uuidv4 } = require("uuid");
 const User = require("../models/user");
 const { setUser } = require("../service/auth");
@@ -26,10 +27,21 @@ async function handleUserLogin(req, res) {
     return res.render("login", {
       error: "Invalid Username or Password",
     });
+  
+    //session id used in stateful auth
+  //const sessionId = uuidv4();
 
-  const sessionId = uuidv4();
-  setUser(sessionId, user);
-  res.cookie("uid", sessionId);
+  //sessionId required in stateful
+  //setUser(sessionId, user);
+
+  //stateless auth
+  const token= setUser(user);
+
+  //stateful
+  //res.cookie("uid", sessionId);
+
+  //stateless
+  res.cookie("uid",token);
   return res.redirect("/");
 }
 
