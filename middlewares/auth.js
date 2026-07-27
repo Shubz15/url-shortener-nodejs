@@ -1,27 +1,66 @@
 const { getUser } = require("../service/auth");
 
-async function restrictToLoggedinUserOnly(req, res, next) {
-  const userUid = req.cookies?.uid;
+function checkForAuthentication(req,res,next){
+  const tokenCookie=req.cookies?.token;
+  req.user=null;
+  
+  if(!tokenCookie) return next();
 
-  if (!userUid) return res.redirect("/login");
-  const user = getUser(userUid);
+  const token=tokenCookie;
+  const user=getUser(token);
 
-  if (!user) return res.redirect("/login");
-
-  req.user = user;
-  next();
+  req.user=user;
+  return next();
 }
 
-async function checkAuth(req, res, next) {
-  const userUid = req.cookies?.uid;
+function restrictTo(roles=[]){
+  return function(req,res,next){
+    if(!req.user) return res.redirect('/login');
 
-  const user = getUser(userUid);
+    if(!roles.includes(req.user.role)) return res.end("Unauthorized");
 
-  req.user = user;
-  next();
+    return next();
+  };
 }
+
+//Old And code lengthy way
+// async function restrictToLoggedinUserOnly(req, res, next) {
+//   //For Cookies
+//   //const userUid = req.cookies?.uid;
+
+//   //For Authorization Header
+//   const userUid=req.headers["authorization"];
+
+//   if (!userUid) return res.redirect("/login");
+//   const token=userUid.split('Bearer')[1];
+
+//   const user = getUser(userUid);
+
+//   if (!user) return res.redirect("/login");
+
+//   req.user = user;
+//   next();
+// }
+
+// async function checkAuth(req, res, next) {
+
+//   //const userUid = req.cookies?.uid;
+//   //For Authorization Header
+//   const userUid=req.headers["authorization"];
+//   //console.log(req.headers);
+//   const token=userUid.split('Bearer ')[1];
+  
+//   const user = getUser(token);
+
+//   req.user = user;
+//   next();
+// }
 
 module.exports = {
-  restrictToLoggedinUserOnly,
-  checkAuth,
+  //restrictToLoggedinUserOnly,
+  //checkAuth,
+
+  checkForAuthentication,
+  restrictTo,
+
 };

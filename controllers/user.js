@@ -41,8 +41,13 @@ async function handleUserLogin(req, res) {
   //res.cookie("uid", sessionId);
 
   //stateless
-  res.cookie("uid",token);
-  return res.redirect("/");
+  //res.cookie("uid",token);
+  //return res.redirect("/");
+
+  //Using Header Bearer
+   res.cookie("token",token);
+   return res.redirect("/");
+
 }
 
 module.exports = {
